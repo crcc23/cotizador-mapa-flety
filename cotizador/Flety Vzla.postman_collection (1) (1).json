@@ -1,0 +1,168 @@
+{
+	"info": {
+		"_postman_id": "ac17f53b-e3a5-4a17-8d8d-fdef5483d3fa",
+		"name": "Flety Vzla",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "13225568",
+		"_collection_link": "https://planetary-rocket-106125.postman.co/workspace/Flety~c4ad0163-0b86-4ecc-ade0-c1dbed17cb84/collection/13225568-ac17f53b-e3a5-4a17-8d8d-fdef5483d3fa?action=share&source=collection_link&creator=13225568"
+	},
+	"item": [
+		{
+			"name": "W Type List",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json, text/plain, */*"
+					},
+					{
+						"key": "accept-language",
+						"value": "en-US,en;q=0.9,es;q=0.8,es-VE;q=0.7"
+					},
+					{
+						"key": "if-none-match",
+						"value": "W/\"248b1-Uv/hdbai0m3zL2gSPvgXaiUDt3Y\""
+					},
+					{
+						"key": "origin",
+						"value": "https://fletyvzla.com"
+					},
+					{
+						"key": "priority",
+						"value": "u=1, i"
+					},
+					{
+						"key": "referer",
+						"value": "https://fletyvzla.com/"
+					},
+					{
+						"key": "sec-ch-ua",
+						"value": "\"Not;A=Brand\";v=\"99\", \"Microsoft Edge\";v=\"139\", \"Chromium\";v=\"139\""
+					},
+					{
+						"key": "sec-ch-ua-mobile",
+						"value": "?0"
+					},
+					{
+						"key": "sec-ch-ua-platform",
+						"value": "\"Windows\""
+					},
+					{
+						"key": "sec-fetch-dest",
+						"value": "empty"
+					},
+					{
+						"key": "sec-fetch-mode",
+						"value": "cors"
+					},
+					{
+						"key": "sec-fetch-site",
+						"value": "cross-site"
+					},
+					{
+						"key": "user-agent",
+						"value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 Edg/139.0.0.0"
+					}
+				],
+				"url": {
+					"raw": "https://flety.io/w_typelist",
+					"protocol": "https",
+					"host": [
+						"flety",
+						"io"
+					],
+					"path": [
+						"w_typelist"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "W Fare Estimate",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json, text/plain, */*"
+					},
+					{
+						"key": "accept-language",
+						"value": "en-US,en;q=0.9,es;q=0.8,es-VE;q=0.7"
+					},
+					{
+						"key": "access-control-allow-origin",
+						"value": "*"
+					},
+					{
+						"key": "content-type",
+						"value": "application/json"
+					},
+					{
+						"key": "origin",
+						"value": "https://fletyvzla.com"
+					},
+					{
+						"key": "priority",
+						"value": "u=1, i"
+					},
+					{
+						"key": "referer",
+						"value": "https://fletyvzla.com/"
+					},
+					{
+						"key": "sec-ch-ua",
+						"value": "\"Not;A=Brand\";v=\"99\", \"Microsoft Edge\";v=\"139\", \"Chromium\";v=\"139\""
+					},
+					{
+						"key": "sec-ch-ua-mobile",
+						"value": "?0"
+					},
+					{
+						"key": "sec-ch-ua-platform",
+						"value": "\"Windows\""
+					},
+					{
+						"key": "sec-fetch-dest",
+						"value": "empty"
+					},
+					{
+						"key": "sec-fetch-mode",
+						"value": "cors"
+					},
+					{
+						"key": "sec-fetch-site",
+						"value": "cross-site"
+					},
+					{
+						"key": "user-agent",
+						"value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 Edg/139.0.0.0"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"service_type_id\":\"633b7bf7d5532c862550e695\",\"selected_model_id\":\"639dd426c15d67f152e149f7\",\"selected_service_id\":\"6333a7e46077a18f401066fa\",\"selected_capacity_id\":\"633b80d2d5532c862550e9f4\",\"number_of_helpers\":2,\"pickup_latitude\":7.7608964,\"pickup_longitude\":-72.211156,\"destination_latitude\":10.5266032,\"destination_longitud\":-66.9376997,\"is_multiple_stop\":0,\"surge_multiplier\":1,\"courier_flow_type\":0,\"is_surge_hours\":0,\"time\":7470,\"distance\":655.4848806483558}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://flety.io/web_fareestimate",
+					"protocol": "https",
+					"host": [
+						"flety",
+						"io"
+					],
+					"path": [
+						"web_fareestimate"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

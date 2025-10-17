@@ -1,0 +1,564 @@
+<div id="flety-cotizador-container">
+    <style>
+        #flety-cotizador-container {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        #flety-cotizador-container * {
+            box-sizing: border-box;
+        }
+
+        #flety-cotizador-container h1 {
+            color: #25215F;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        #flety-cotizador-container .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        #flety-cotizador-container .form-group {
+            margin-bottom: 20px;
+        }
+
+        #flety-cotizador-container label {
+            display: block;
+            margin-bottom: 8px;
+            color: #25215F;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        #flety-cotizador-container select,
+        #flety-cotizador-container input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        #flety-cotizador-container select:focus,
+        #flety-cotizador-container input:focus {
+            outline: none;
+            border-color: #00BCB4;
+        }
+
+        #flety-cotizador-container select:disabled,
+        #flety-cotizador-container input:disabled {
+            background: #f5f5f5;
+            cursor: not-allowed;
+        }
+
+        #flety-cotizador-container .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        #flety-cotizador-container button {
+            width: 100%;
+            padding: 15px;
+            background: #00BCB4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        #flety-cotizador-container button:hover:not(:disabled) {
+            background: #009a93;
+        }
+
+        #flety-cotizador-container button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        #flety-cotizador-container .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f0fffe;
+            border: 2px solid #00BCB4;
+            border-radius: 5px;
+            display: none;
+        }
+
+        #flety-cotizador-container .result.show {
+            display: block;
+        }
+
+        #flety-cotizador-container .result h3 {
+            color: #25215F;
+            margin-bottom: 15px;
+        }
+
+        #flety-cotizador-container .price {
+            font-size: 36px;
+            color: #00BCB4;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        #flety-cotizador-container .result-details {
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        #flety-cotizador-container .result-details p {
+            margin: 5px 0;
+        }
+
+        #flety-cotizador-container .result.error {
+            background: #fee;
+            border: 2px solid #fcc;
+            color: #c00;
+        }
+
+        @media (max-width: 768px) {
+            #flety-cotizador-container .row {
+                grid-template-columns: 1fr;
+            }
+
+            #flety-cotizador-container {
+                padding: 20px;
+            }
+
+            #flety-cotizador-container h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+
+    <h1>Cotizador de Envíos Flety</h1>
+    <p class="subtitle">Obtén una cotización instantánea para tu envío en Venezuela</p>
+
+    <form id="flety-cotizador-form">
+        <div class="form-group">
+            <label for="flety-service-type">Tipo de Servicio</label>
+            <select id="flety-service-type" required>
+                <option value="">Cargando opciones...</option>
+            </select>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label for="flety-model">Modelo de Vehículo</label>
+                <select id="flety-model" required disabled>
+                    <option value="">Seleccione tipo de servicio primero</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="flety-capacity">Capacidad de Carga</label>
+                <select id="flety-capacity" required disabled>
+                    <option value="">Seleccione modelo primero</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="flety-service">Servicio</label>
+            <select id="flety-service" required disabled>
+                <option value="">Seleccione capacidad primero</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="flety-origin">Origen</label>
+            <input type="text" id="flety-origin" placeholder="Ingrese dirección de origen" required>
+        </div>
+
+        <div class="form-group">
+            <label for="flety-destination">Destino</label>
+            <input type="text" id="flety-destination" placeholder="Ingrese dirección de destino" required>
+        </div>
+
+        <div class="form-group">
+            <label for="flety-helpers">Número de Caleteros</label>
+            <input type="number" id="flety-helpers" min="0" max="10" value="0" required>
+        </div>
+
+        <button type="submit" id="flety-calculate-btn">Calcular Cotización</button>
+    </form>
+
+    <div id="flety-result" class="result">
+        <h3>Resultado de la Cotización</h3>
+        <div class="price" id="flety-price"></div>
+        <div class="result-details" id="flety-details"></div>
+    </div>
+</div>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&libraries=places"></script>
+<script>
+(function() {
+    // Estado global
+    let fletyTypeListData = null;
+    let fletyOriginCoords = null;
+    let fletyDestinationCoords = null;
+    let fletyOriginAutocomplete = null;
+    let fletyDestinationAutocomplete = null;
+
+    // API Configuration
+    const FLETY_API_BASE = 'https://flety.io';
+
+    // Cargar lista de tipos al iniciar
+    async function loadFletyTypeList() {
+        try {
+            const response = await fetch(`${FLETY_API_BASE}/w_typelist`, {
+                headers: {
+                    'accept': 'application/json'
+                }
+            });
+
+            if (!response.ok) throw new Error('Error al cargar tipos');
+
+            fletyTypeListData = await response.json();
+            console.log('Flety: Datos cargados:', fletyTypeListData);
+
+            populateFletyServiceTypes();
+        } catch (error) {
+            console.error('Flety Error:', error);
+            showFletyError('Error al cargar las opciones del formulario');
+        }
+    }
+
+    // Poblar tipos de servicio
+    function populateFletyServiceTypes() {
+        const select = document.getElementById('flety-service-type');
+        select.innerHTML = '<option value="">Seleccione un tipo de servicio</option>';
+
+        if (fletyTypeListData && fletyTypeListData.citytypes) {
+            // Agrupar por typeid para obtener tipos únicos
+            const uniqueTypes = {};
+            fletyTypeListData.citytypes.forEach(ct => {
+                if (ct.type_details && !uniqueTypes[ct.type_details._id]) {
+                    uniqueTypes[ct.type_details._id] = ct.type_details;
+                }
+            });
+
+            // Agregar opciones
+            Object.values(uniqueTypes).forEach(type => {
+                const option = document.createElement('option');
+                option.value = type._id;
+                option.textContent = type.typename;
+                option.dataset.typeid = type._id;
+                select.appendChild(option);
+            });
+        }
+    }
+
+    // Manejar cambio de tipo de servicio
+    document.getElementById('flety-service-type').addEventListener('change', function(e) {
+        const selectedTypeId = e.target.value;
+        const modelSelect = document.getElementById('flety-model');
+
+        modelSelect.innerHTML = '<option value="">Seleccione un modelo</option>';
+        modelSelect.disabled = false;
+
+        // Encontrar modelos para este tipo
+        const uniqueModels = {};
+        fletyTypeListData.citytypes.forEach(ct => {
+            if (ct.typeid === selectedTypeId && ct.type_model_details) {
+                ct.type_model_details.forEach(model => {
+                    if (!uniqueModels[model._id]) {
+                        uniqueModels[model._id] = model;
+                    }
+                });
+            }
+        });
+
+        // Agregar opciones de modelos
+        Object.values(uniqueModels).forEach(model => {
+            const option = document.createElement('option');
+            option.value = model._id;
+            option.textContent = model.model_name;
+            option.dataset.modelid = model._id;
+            option.dataset.typeid = selectedTypeId;
+            modelSelect.appendChild(option);
+        });
+
+        // Resetear selects siguientes
+        document.getElementById('flety-capacity').disabled = true;
+        document.getElementById('flety-service').disabled = true;
+    });
+
+    // Manejar cambio de modelo
+    document.getElementById('flety-model').addEventListener('change', function(e) {
+        const selectedModelId = e.target.value;
+        const selectedTypeId = e.target.selectedOptions[0]?.dataset.typeid;
+        const capacitySelect = document.getElementById('flety-capacity');
+
+        capacitySelect.innerHTML = '<option value="">Seleccione una capacidad</option>';
+        capacitySelect.disabled = false;
+
+        // Encontrar capacidades para este tipo y modelo
+        const uniqueCapacities = {};
+        fletyTypeListData.citytypes.forEach(ct => {
+            // Verificar si este citytype pertenece al tipo seleccionado
+            if (ct.typeid === selectedTypeId && ct.type_capacity_details) {
+                // Verificar si este citytype tiene el modelo seleccionado
+                const hasModel = ct.type_model_details &&
+                    ct.type_model_details.some(model => model._id === selectedModelId);
+
+                if (hasModel) {
+                    ct.type_capacity_details.forEach(capacity => {
+                        if (!uniqueCapacities[capacity._id]) {
+                            uniqueCapacities[capacity._id] = capacity;
+                        }
+                    });
+                }
+            }
+        });
+
+        // Agregar opciones de capacidades
+        Object.values(uniqueCapacities).forEach(capacity => {
+            const option = document.createElement('option');
+            option.value = capacity._id;
+            option.textContent = `${capacity.capacity_name} kg`;
+            option.dataset.capacityid = capacity._id;
+            option.dataset.modelid = selectedModelId;
+            option.dataset.typeid = selectedTypeId;
+            capacitySelect.appendChild(option);
+        });
+
+        document.getElementById('flety-service').disabled = true;
+    });
+
+    // Manejar cambio de capacidad
+    document.getElementById('flety-capacity').addEventListener('change', function(e) {
+        const selectedCapacityId = e.target.value;
+        const selectedModelId = e.target.selectedOptions[0]?.dataset.modelid;
+        const selectedTypeId = e.target.selectedOptions[0]?.dataset.typeid;
+        const serviceSelect = document.getElementById('flety-service');
+
+        serviceSelect.innerHTML = '<option value="">Seleccione un servicio</option>';
+        serviceSelect.disabled = false;
+
+        // Encontrar servicios para este tipo, modelo y capacidad
+        const uniqueServices = {};
+        fletyTypeListData.citytypes.forEach(ct => {
+            // Verificar tipo
+            if (ct.typeid === selectedTypeId && ct.type_model_details && ct.type_capacity_details) {
+                // Verificar si tiene el modelo seleccionado
+                const hasModel = ct.type_model_details.some(model => model._id === selectedModelId);
+                // Verificar si tiene la capacidad seleccionada
+                const hasCapacity = ct.type_capacity_details.some(capacity => capacity._id === selectedCapacityId);
+
+                if (hasModel && hasCapacity) {
+                    // Obtener servicios del modelo seleccionado
+                    ct.type_model_details.forEach(model => {
+                        if (model._id === selectedModelId && model.type_service_details) {
+                            model.type_service_details.forEach(service => {
+                                if (!uniqueServices[service._id]) {
+                                    uniqueServices[service._id] = service;
+                                }
+                            });
+                        }
+                    });
+                }
+            }
+        });
+
+        // Agregar opciones de servicios
+        Object.values(uniqueServices).forEach(service => {
+            const option = document.createElement('option');
+            option.value = service._id;
+            option.textContent = service.service_name;
+            serviceSelect.appendChild(option);
+        });
+    });
+
+    // Inicializar Google Maps Autocomplete
+    function initFletyAutocomplete() {
+        const originInput = document.getElementById('flety-origin');
+        const destinationInput = document.getElementById('flety-destination');
+
+        const options = {
+            componentRestrictions: { country: 've' },
+            fields: ['geometry', 'formatted_address']
+        };
+
+        fletyOriginAutocomplete = new google.maps.places.Autocomplete(originInput, options);
+        fletyDestinationAutocomplete = new google.maps.places.Autocomplete(destinationInput, options);
+
+        fletyOriginAutocomplete.addListener('place_changed', function() {
+            const place = fletyOriginAutocomplete.getPlace();
+            if (place.geometry) {
+                fletyOriginCoords = {
+                    lat: place.geometry.location.lat(),
+                    lng: place.geometry.location.lng()
+                };
+            }
+        });
+
+        fletyDestinationAutocomplete.addListener('place_changed', function() {
+            const place = fletyDestinationAutocomplete.getPlace();
+            if (place.geometry) {
+                fletyDestinationCoords = {
+                    lat: place.geometry.location.lat(),
+                    lng: place.geometry.location.lng()
+                };
+            }
+        });
+    }
+
+    // Calcular distancia y tiempo
+    async function calculateFletyDistanceAndTime(origin, destination) {
+        return new Promise((resolve, reject) => {
+            const service = new google.maps.DistanceMatrixService();
+
+            service.getDistanceMatrix({
+                origins: [origin],
+                destinations: [destination],
+                travelMode: 'DRIVING',
+                unitSystem: google.maps.UnitSystem.METRIC
+            }, (response, status) => {
+                if (status === 'OK' && response.rows[0].elements[0].status === 'OK') {
+                    const element = response.rows[0].elements[0];
+                    resolve({
+                        distance: element.distance.value / 1000,
+                        time: element.duration.value
+                    });
+                } else {
+                    reject(new Error('No se pudo calcular la distancia'));
+                }
+            });
+        });
+    }
+
+    // Enviar cotización
+    async function submitFletyQuote(formData) {
+        try {
+            const response = await fetch(`${FLETY_API_BASE}/web_fareestimate`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'accept': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            });
+
+            if (!response.ok) throw new Error('Error al calcular cotización');
+
+            const result = await response.json();
+            return result;
+        } catch (error) {
+            console.error('Flety Error:', error);
+            throw error;
+        }
+    }
+
+    // Manejar envío del formulario
+    document.getElementById('flety-cotizador-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        if (!fletyOriginCoords || !fletyDestinationCoords) {
+            showFletyError('Por favor seleccione origen y destino usando el autocompletado');
+            return;
+        }
+
+        const btn = document.getElementById('flety-calculate-btn');
+        btn.disabled = true;
+        btn.textContent = 'Calculando...';
+
+        try {
+            const distanceData = await calculateFletyDistanceAndTime(fletyOriginCoords, fletyDestinationCoords);
+
+            const formData = {
+                service_type_id: document.getElementById('flety-service-type').value,
+                selected_model_id: document.getElementById('flety-model').value,
+                selected_service_id: document.getElementById('flety-service').value,
+                selected_capacity_id: document.getElementById('flety-capacity').value,
+                number_of_helpers: parseInt(document.getElementById('flety-helpers').value),
+                pickup_latitude: fletyOriginCoords.lat,
+                pickup_longitude: fletyOriginCoords.lng,
+                destination_latitude: fletyDestinationCoords.lat,
+                destination_longitud: fletyDestinationCoords.lng,
+                is_multiple_stop: 0,
+                surge_multiplier: 1,
+                courier_flow_type: 0,
+                is_surge_hours: 0,
+                time: distanceData.time,
+                distance: distanceData.distance
+            };
+
+            console.log('Flety: Enviando cotización:', formData);
+
+            const result = await submitFletyQuote(formData);
+            showFletyResult(result, distanceData);
+
+        } catch (error) {
+            showFletyError('Error al calcular la cotización: ' + error.message);
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Calcular Cotización';
+        }
+    });
+
+    // Mostrar resultado
+    function showFletyResult(result, distanceData) {
+        const resultDiv = document.getElementById('flety-result');
+        const priceDiv = document.getElementById('flety-price');
+        const detailsDiv = document.getElementById('flety-details');
+
+        resultDiv.className = 'result show';
+
+        const price = result.total_price || result.estimated_fare || result.price || 0;
+        priceDiv.textContent = `$${price.toFixed(2)}`;
+
+        detailsDiv.innerHTML = `
+            <p><strong>Distancia:</strong> ${distanceData.distance.toFixed(2)} km</p>
+            <p><strong>Tiempo estimado:</strong> ${Math.round(distanceData.time / 60)} minutos</p>
+            <p><strong>Ayudantes:</strong> ${document.getElementById('flety-helpers').value}</p>
+        `;
+
+        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Mostrar error
+    function showFletyError(message) {
+        const resultDiv = document.getElementById('flety-result');
+        const priceDiv = document.getElementById('flety-price');
+        const detailsDiv = document.getElementById('flety-details');
+
+        resultDiv.className = 'result show error';
+        priceDiv.textContent = 'Error';
+        detailsDiv.innerHTML = `<p>${message}</p>`;
+
+        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Inicializar cuando Google Maps esté listo
+    function initFlety() {
+        if (typeof google !== 'undefined' && google.maps) {
+            loadFletyTypeList();
+            initFletyAutocomplete();
+        } else {
+            setTimeout(initFlety, 100);
+        }
+    }
+
+    // Iniciar cuando el DOM esté listo
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initFlety);
+    } else {
+        initFlety();
+    }
+})();
+</script>

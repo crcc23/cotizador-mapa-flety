@@ -1,0 +1,152 @@
+<div id="mapa-flety-container" style="width: 100%; min-height: 400px; height: auto; margin: 0; padding: 0; position: relative;">
+    <style>
+        #mapa-flety-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: visible;
+        }
+
+        #mapa-flety-container svg {
+            width: 100%;
+            height: auto;
+            min-height: 400px;
+        }
+
+        #mapa-flety-loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            min-height: 400px;
+            color: #666;
+            font-size: 16px;
+        }
+    </style>
+
+    <div id="mapa-flety-loading">Cargando mapa...</div>
+</div>
+
+<script>
+(function() {
+    let svgLoaded = false;
+    let animationStarted = false;
+
+    // Intentar varias rutas posibles
+    const possiblePaths = [
+        '/fletylatest/mapa-animado.svg',
+        '/mapa-animado.svg',
+        '/wp-content/uploads/mapa-animado.svg',
+        window.location.origin + '/fletylatest/mapa-animado.svg',
+        window.location.origin + '/mapa-animado.svg'
+    ];
+
+    let currentPathIndex = 0;
+
+    function tryLoadSVG() {
+        if (currentPathIndex >= possiblePaths.length) {
+            document.getElementById('mapa-flety-container').innerHTML =
+                '<p style="color: #666; text-align: center; margin: 0; padding: 20px;">Error cargando el mapa.</p>';
+            return;
+        }
+
+        const svgUrl = possiblePaths[currentPathIndex];
+        console.log('Intentando cargar desde:', svgUrl);
+
+        fetch(svgUrl)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status);
+                }
+                return response.text();
+            })
+            .then(data => {
+                console.log('SVG cargado exitosamente desde:', svgUrl);
+                document.getElementById('mapa-flety-container').innerHTML = data;
+                svgLoaded = true;
+
+                // Ajustar viewBox para hacer zoom al contenido
+                adjustViewBox();
+
+                // Pausar la animación inicialmente
+                pauseAllAnimations();
+
+                // Verificar si ya está visible
+                checkVisibility();
+            })
+            .catch(error => {
+                console.log('Error en ' + svgUrl + ':', error.message);
+                currentPathIndex++;
+                tryLoadSVG();
+            });
+    }
+
+    function adjustViewBox() {
+        const container = document.getElementById('mapa-flety-container');
+        const svg = container.querySelector('svg');
+        if (svg) {
+            // Ajustar el viewBox para hacer zoom al contenido del mapa
+            // El mapa de Venezuela está aproximadamente en esta área
+            svg.setAttribute('viewBox', '150 100 550 450');
+            svg.removeAttribute('x');
+            svg.removeAttribute('y');
+        }
+    }
+
+    function pauseAllAnimations() {
+        const container = document.getElementById('mapa-flety-container');
+        const svg = container.querySelector('svg');
+        if (svg) {
+            // Pausar animaciones CSS
+            const style = svg.querySelector('style');
+            if (style) {
+                style.textContent += '\n#mapa-flety-container.paused * { animation-play-state: paused !important; }';
+            }
+            document.getElementById('mapa-flety-container').classList.add('paused');
+        }
+    }
+
+    function startAnimations() {
+        if (animationStarted) return;
+        animationStarted = true;
+
+        const container = document.getElementById('mapa-flety-container');
+        container.classList.remove('paused');
+        console.log('Animación iniciada');
+    }
+
+    function checkVisibility() {
+        const container = document.getElementById('mapa-flety-container');
+        const rect = container.getBoundingClientRect();
+        const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+
+        // Verificar si el elemento está visible (al menos 30% en viewport)
+        const visible = rect.top <= windowHeight * 0.7 && rect.bottom >= 0;
+
+        if (visible && svgLoaded && !animationStarted) {
+            startAnimations();
+        }
+    }
+
+    // Observador de intersección para mejor rendimiento
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && svgLoaded && !animationStarted) {
+                startAnimations();
+            }
+        });
+    }, {
+        threshold: 0.3 // Activar cuando el 30% del elemento sea visible
+    });
+
+    // Observar el contenedor
+    const container = document.getElementById('mapa-flety-container');
+    observer.observe(container);
+
+    // Fallback para navegadores antiguos
+    window.addEventListener('scroll', checkVisibility);
+    window.addEventListener('resize', checkVisibility);
+
+    tryLoadSVG();
+})();
+</script>
